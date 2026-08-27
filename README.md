@@ -7,17 +7,16 @@ A lightweight C++ implementation of the RC4 (Rivest Cipher 4) symmetric stream c
 ## Overview
 
 This project demonstrates the mechanics of the RC4 stream cipher, split into two standalone executables:
-
-- **`encryptor.cpp`**: Reads `file.txt` in binary mode, scrambles the contents using RC4 keystream generation, and writes the encrypted ciphertext back to `file.txt`.
-- **`decryptor.cpp`**: Reads the scrambled `file.txt`, generates the exact same RC4 keystream using the shared secret key, and restores the original plaintext in-place.
+* **`encryptor.cpp`**: Reads `file.txt` in binary mode, scrambles the contents using RC4 keystream generation, and writes the encrypted ciphertext back to `file.txt`.
+* **`decryptor.cpp`**: Reads the scrambled `file.txt`, generates the exact same RC4 keystream using the shared secret key, and restores the original plaintext in-place.
 
 ---
 
 ## Features
 
-- **Symmetric In-Place Processing**: Overwrites target files directly without auxiliary temporary files.
-- **Pure C++ Standard Library**: No third-party cryptographic dependencies required.
-- **Binary Safe**: Handles arbitrary binary structures, printable text, and control characters using `std::ios::binary`.
+* **Symmetric In-Place Processing**: Overwrites target files directly without auxiliary temporary files.
+* **Pure C++ Standard Library**: No third-party cryptographic dependencies required.
+* **Binary Safe**: Handles arbitrary binary structures, printable text, and control characters using `ios::binary`.
 
 ---
 
@@ -26,15 +25,28 @@ This project demonstrates the mechanics of the RC4 stream cipher, split into two
 RC4 operates in two distinct phases:
 
 1. **Key-Scheduling Algorithm (KSA)**:
-   - Initializes a fixed 256-byte state array $S$ ($S[i] = i$ for $0 \le i \le 255$).
-   - Shuffles the array across 256 iterations using the modulo key schedule:
-     $$j = (j + S[i] + \text{key}[i \pmod{\text{key\_length}}]) \pmod{256}$$
+   * Initializes a fixed 256-byte state array `S` (`S[i] = i` for `0 <= i <= 255`).
+   * Shuffles the array across 256 iterations using the modulo key schedule:
+     ```text
+     j = (j + S[i] + key[i % key_length]) % 256
+     swap(S[i], S[j])
+     ```
 
 2. **Pseudo-Random Generation Algorithm (PRGA)**:
-   - Mutates the state array pointers $i$ and $j$ on every step.
-   - Generates a single keystream byte $K = S[(S[i] + S[j]) \pmod{256}]$.
-   - Encrypts/decrypts byte-by-byte via bitwise XOR:
-     $$\text{Output} = \text{Input} \oplus K$$
+   * Mutates the state array pointers `i` and `j` on every byte:
+     ```text
+     i = (i + 1) % 256
+     j = (j + S[i]) % 256
+     swap(S[i], S[j])
+     ```
+   * Generates a single keystream byte `K`:
+     ```text
+     K = S[(S[i] + S[j]) % 256]
+     ```
+   * Encrypts/decrypts byte-by-byte via bitwise XOR:
+     ```text
+     Output = Input ^ K
+     ```
 
 ---
 
@@ -46,4 +58,3 @@ RC4 operates in two distinct phases:
 ├── decryptor.cpp   # Source code for file decryption
 ├── file.txt        # Target file for testing
 └── README.md       # Project documentation
-```
