@@ -7,8 +7,10 @@ A lightweight C++ implementation of the RC4 (Rivest Cipher 4) symmetric stream c
 ## Overview
 
 This project demonstrates the mechanics of the RC4 stream cipher, split into two standalone executables:
-* **`encryptor.cpp`**: Reads `file.txt` in binary mode, scrambles the contents using RC4 keystream generation, and writes the encrypted ciphertext back to `file.txt`.
-* **`decryptor.cpp`**: Reads the scrambled `file.txt`, generates the exact same RC4 keystream using the shared secret key, and restores the original plaintext in-place.
+* **`encryptor`** (`.exe` / ELF): Reads `file.txt` in binary mode, scrambles the contents using RC4 keystream generation, and writes the encrypted ciphertext back to `file.txt`.
+* **`decryptor`** (`.exe` / ELF): Reads the scrambled `file.txt`, generates the exact same RC4 keystream using the shared secret key, and restores the original plaintext in-place.
+
+> **Important**: The programs expect the target file to be named **strictly `file.txt`** and located in the **exact same directory/folder** as the executable.
 
 ---
 
@@ -17,6 +19,7 @@ This project demonstrates the mechanics of the RC4 stream cipher, split into two
 * **Symmetric In-Place Processing**: Overwrites target files directly without auxiliary temporary files.
 * **Pure C++ Standard Library**: No third-party cryptographic dependencies required.
 * **Binary Safe**: Handles arbitrary binary structures, printable text, and control characters using `ios::binary`.
+* **Cross-Platform**: Standalone binaries available for both Linux (ELF) and Windows (`.exe`).
 
 ---
 
@@ -56,5 +59,5 @@ RC4 operates in two distinct phases:
 .
 ├── encryptor.cpp   # Source code for file encryption
 ├── decryptor.cpp   # Source code for file decryption
-├── file.txt        # Target file for testing
+├── file.txt        # Target file (must reside in same folder)
 └── README.md       # Project documentation
